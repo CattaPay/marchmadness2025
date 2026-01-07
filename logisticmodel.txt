@@ -1,0 +1,13 @@
+model {
+for (j in 1:M) {
+  R[j] ~ dnorm(0, tau)
+}
+tau <- 1.0/(sigma * sigma)
+phi ~ dgamma(alpha, beta)
+for (i in 1:N) {
+  diff[i] <- R[B[i]] - R[A[i]]
+  adj_diff[i] <- ifelse(diff[i] >= 0, (diff[i])^phi, -((-diff[i])^phi))
+  p[i] <- 1.0 / (1 + exp(adj_diff[i]))
+  S[i] ~ dbern(p[i])
+}
+}
